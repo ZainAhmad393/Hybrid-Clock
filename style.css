@@ -1,0 +1,116 @@
+:root {
+  --clr: #00f2fe; /* Neon Cyan */
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #091921;
+  font-family: "Poppins", sans-serif;
+}
+
+.clock-body {
+  position: relative;
+  width: 450px;
+  height: 450px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -15px 15px rgba(255, 255, 255, 0.05),
+    inset 0 -15px 15px rgba(255, 255, 255, 0.05), 0 15px 15px rgba(0, 0, 0, 0.3),
+    inset 0 15px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+/* Indicators Logic (Professional Way) */
+.indicators span {
+  position: absolute;
+  inset: 20px;
+  text-align: center;
+  transform: rotate(calc(30deg * var(--i)));
+}
+.indicators span b {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  display: inline-block;
+  transform: rotate(calc(-30deg * var(--i))); /* Counter-rotate text */
+  text-shadow: 0 0 10px var(--clr);
+}
+
+/* Hands Styling */
+.hand {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  border-radius: 50%;
+}
+.hour-hand {
+  width: 160px;
+  height: 160px;
+  z-index: 10;
+}
+.min-hand {
+  width: 230px;
+  height: 230px;
+  z-index: 11;
+}
+.sec-hand {
+  width: 280px;
+  height: 280px;
+  z-index: 12;
+}
+
+.hand::before {
+  content: "";
+  position: absolute;
+  height: 50%;
+  background: var(--clr);
+  border-radius: 6px;
+}
+
+.hour-hand::before {
+  width: 8px;
+  background: #fff;
+}
+.min-hand::before {
+  width: 4px;
+  background: var(--clr);
+}
+.sec-hand::before {
+  width: 2px;
+  background: #ff2972;
+}
+
+.center-dot {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 1000;
+  box-shadow: 0 0 20px var(--clr);
+}
+
+/* Digital Display */
+.digital-display {
+  position: absolute;
+  bottom: 100px;
+  text-align: center;
+  color: #fff;
+}
+#time-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+#date-text {
+  font-size: 0.7rem;
+  color: var(--clr);
+  text-transform: uppercase;
+}
